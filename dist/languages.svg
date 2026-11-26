@@ -18,26 +18,26 @@
 <text class="sub" x="24" y="60">Share of code across public repositories</text>
 <clipPath id="bar"><rect x="24" y="80" width="738" height="8" rx="4"/></clipPath>
        <rect x="24" y="80" width="738" height="8" rx="4" fill="#414559"/>
-       <g clip-path="url(#bar)"><g class="grow"><rect x="24.00" y="80" width="593.87" height="8" fill="#a6d189"/><rect x="617.87" y="80" width="106.81" height="8" fill="#949cbb"/><rect x="724.68" y="80" width="26.11" height="8" fill="#737994"/><rect x="750.80" y="80" width="7.36" height="8" fill="#626880"/><rect x="758.15" y="80" width="2.02" height="8" fill="#51576d"/></g></g>
+       <g clip-path="url(#bar)"><g class="grow"><rect x="24.00" y="80" width="584.96" height="8" fill="#a6d189"/><rect x="608.96" y="80" width="112.74" height="8" fill="#949cbb"/><rect x="721.71" y="80" width="19.55" height="8" fill="#737994"/><rect x="741.26" y="80" width="7.66" height="8" fill="#626880"/><rect x="748.93" y="80" width="5.08" height="8" fill="#51576d"/></g></g>
        <g class="rise" style="animation-delay:200ms">
       <rect x="24" y="103" width="8" height="8" rx="2" fill="#a6d189"/>
       <text x="40" y="112" fill="#c6d0f5" font-size="13">PHP</text>
-      <text class="mono label" x="762" y="112" text-anchor="end">80%</text>
+      <text class="mono label" x="762" y="112" text-anchor="end">79%</text>
     </g><g class="rise" style="animation-delay:250ms">
       <rect x="24" y="131" width="8" height="8" rx="2" fill="#949cbb"/>
       <text x="40" y="140" fill="#c6d0f5" font-size="13">Blade</text>
-      <text class="mono label" x="762" y="140" text-anchor="end">14%</text>
+      <text class="mono label" x="762" y="140" text-anchor="end">15%</text>
     </g><g class="rise" style="animation-delay:300ms">
       <rect x="24" y="159" width="8" height="8" rx="2" fill="#737994"/>
       <text x="40" y="168" fill="#c6d0f5" font-size="13">JavaScript</text>
-      <text class="mono label" x="762" y="168" text-anchor="end">4%</text>
+      <text class="mono label" x="762" y="168" text-anchor="end">3%</text>
     </g><g class="rise" style="animation-delay:350ms">
       <rect x="24" y="187" width="8" height="8" rx="2" fill="#626880"/>
-      <text x="40" y="196" fill="#c6d0f5" font-size="13">HTML</text>
-      <text class="mono label" x="762" y="196" text-anchor="end">&lt;1%</text>
+      <text x="40" y="196" fill="#c6d0f5" font-size="13">Python</text>
+      <text class="mono label" x="762" y="196" text-anchor="end">1%</text>
     </g><g class="rise" style="animation-delay:400ms">
       <rect x="24" y="215" width="8" height="8" rx="2" fill="#51576d"/>
-      <text x="40" y="224" fill="#c6d0f5" font-size="13">TypeScript</text>
+      <text x="40" y="224" fill="#c6d0f5" font-size="13">HTML</text>
       <text class="mono label" x="762" y="224" text-anchor="end">&lt;1%</text>
     </g>
 <line x1="0" y1="252" x2="786" y2="252" stroke="rgba(198,208,245,0.08)"/>

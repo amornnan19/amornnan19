@@ -6,7 +6,7 @@
 
 <img src="dist/stats.svg" alt="At a glance: contributions, repositories, stars and followers">
 
-<a href="https://github.com/amornnan19/laravel-tcg-store"><img src="dist/featured.svg" alt="Featured repository: laravel-tcg-store"></a>
+<a href="https://github.com/amornnan19/claudefetch"><img src="dist/featured.svg" alt="Featured repository: claudefetch"></a>
 
 <img src="dist/languages.svg" alt="Languages across public repositories">
 
