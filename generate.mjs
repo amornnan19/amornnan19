@@ -10,13 +10,17 @@
 // - Quiet chrome: one Frappé neutral ramp, hairline borders, no glows or color washes.
 // - One accent (Frappé green). It marks the contributions figure, the leading language
 //   and the heatmap — the heatmap is the one bright moment across the README.
-// - Every card ends in the same mono status line: "● <login> · updated <date>".
+// - Every card ends in the same mono status line, e.g. "● <login> · updated daily".
+//   No dates in the cards: a date changes every day, which would make the workflow
+//   commit every day even when nothing else changed.
+// - Every card has the same width (the contributions grid decides it), so the
+//   README reads as one column.
 // - Motion plays once on load and then rests. Base styles are always the FINAL state;
 //   animations start from hidden with fill-mode "both", so a renderer that skips
 //   animation, or a reduced-motion viewer, still sees the finished card.
 // - All positions sit on a 4px grid.
 
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 
 const USER = process.argv[2] || process.env.CARD_USER || "amornnan19";
 const FEATURED = process.argv[3] || process.env.CARD_FEATURED || "";
@@ -144,12 +148,12 @@ function rollingNumber(value, x, y, { size = 28, color = C.text, delay = 0 } = {
   return out + "</g>";
 }
 
-const statusFor = (d) => `${esc(d.login)} · updated ${d.updated}`;
+const statusFor = (d) => `${esc(d.login)} · updated daily`;
 
 // ---------- cards ----------
 
 function statsCard(d) {
-  const w = 496, h = 200, col = (w - PAD * 2) / 4;
+  const w = d.wideWidth, h = 200, col = (w - PAD * 2) / 4;
   const items = [
     { label: "Contributions", value: d.contributions, caption: "last 12 months", color: C.accent },
     { label: "Repositories", value: d.repos, caption: "public" },
@@ -170,7 +174,7 @@ function statsCard(d) {
 
 function languagesCard(d) {
   const langs = d.languages.slice(0, 5);
-  const w = 496, barY = 80, rowTop = 112, rowH = 28;
+  const w = d.wideWidth, barY = 80, rowTop = 112, rowH = 28;
   const h = rowTop + Math.max(langs.length, 1) * rowH + 40;
   const colorOf = (i) => (i === 0 ? C.accent : NEUTRAL_STEPS[(i - 1) % NEUTRAL_STEPS.length]);
   const barW = w - PAD * 2;
@@ -284,14 +288,14 @@ function headerCard(d) {
     </g>`).join("")}`;
   return card({
     w, h, label: `${d.name || d.login} · ${PROFILE.taglineEn}`, body: left + right,
-    status: `${esc(PROFILE.status)} · ${esc(d.login)} · updated ${d.updated}`,
+    status: `${esc(PROFILE.status)} · ${esc(d.login)}`,
   });
 }
 
 function featuredCard(repo, d) {
-  const w = 496;
+  const w = d.wideWidth;
   if (!repo) return card({ w, h: 104, title: "No public repository yet", body: "", status: statusFor(d) });
-  const lines = repo.description ? wrap(repo.description, 64).slice(0, 2) : [];
+  const lines = repo.description ? wrap(repo.description, Math.floor((w - PAD * 2) / 7)).slice(0, 2) : [];
   const metaY = 64 + lines.length * 20;
   const h = metaY + 24 + 40;
   const lang = repo.primaryLanguage;
@@ -308,7 +312,7 @@ function featuredCard(repo, d) {
     <g class="rise">${meta}</g>`;
   return card({
     w, h, title: truncate(repo.name, 48), body,
-    status: `${esc(d.login)}/${esc(truncate(repo.name, 36))} · pushed ${repo.pushedAt.slice(0, 10)}`,
+    status: `${esc(d.login)}/${esc(truncate(repo.name, 60))}`,
   });
 }
 
@@ -338,11 +342,14 @@ const data = {
   weeks: cal.weeks,
   wideWidth: PAD * 2 + cal.weeks.length * 14 - 4, // same as the contributions card
   languages,
-  updated: new Date().toISOString().slice(0, 10),
 };
-const featured = repos.find((r) => r.name === FEATURED)
-  || repos.filter((r) => r.name.toLowerCase() !== user.login.toLowerCase())[0]
-  || repos[0];
+// Featured repo: the one named in CARD_FEATURED (or the 2nd argument) if set, otherwise
+// the most-starred public repo that is not the profile repo, with ties going to the
+// most recently pushed one.
+const candidates = repos
+  .filter((r) => r.name.toLowerCase() !== user.login.toLowerCase())
+  .sort((a, b) => b.stargazerCount - a.stargazerCount || b.pushedAt.localeCompare(a.pushedAt));
+const featured = repos.find((r) => r.name === FEATURED) || candidates[0] || repos[0];
 
 await mkdir(OUT, { recursive: true });
 const files = {
@@ -353,5 +360,17 @@ const files = {
   "featured.svg": featuredCard(featured, data),
 };
 for (const [name, svg] of Object.entries(files)) await writeFile(`${OUT}/${name}`, svg);
+
+// Keep the README's featured link pointing at whichever repo the card shows.
+if (featured) {
+  const readme = await readFile("README.md", "utf8").catch(() => null);
+  if (readme) {
+    const next = readme.replace(
+      /<a href="[^"]*"><img src="dist\/featured\.svg" alt="[^"]*"/,
+      `<a href="${featured.url}"><img src="dist/featured.svg" alt="Featured repository: ${esc(featured.name)}"`,
+    );
+    if (next !== readme) { await writeFile("README.md", next); console.log("Updated README featured link"); }
+  }
+}
 console.log(`Wrote ${Object.keys(files).map((f) => `${OUT}/${f}`).join(", ")}`);
 console.log(JSON.stringify({ ...data, weeks: data.weeks.length, featured: featured?.name }));

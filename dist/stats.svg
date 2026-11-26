@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="496" height="200" viewBox="0 0 496 200" role="img" aria-label="At a glance">
+<svg xmlns="http://www.w3.org/2000/svg" width="786" height="200" viewBox="0 0 786 200" role="img" aria-label="At a glance">
 <title>At a glance</title>
 <style>
   text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', Helvetica, Arial, sans-serif; }
@@ -12,27 +12,27 @@
   
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
-<rect x="0.5" y="0.5" width="495" height="199" rx="12" fill="#292c3c" stroke="rgba(198,208,245,0.08)"/>
+<rect x="0.5" y="0.5" width="785" height="199" rx="12" fill="#292c3c" stroke="rgba(198,208,245,0.08)"/>
 <text class="title" x="24" y="40">At a glance</text>
 
 <g class="rise" style="animation-delay:0ms">
       <text class="label" x="24" y="84">Contributions</text>
       <clipPath id="roll0"><rect x="22" y="94" width="88" height="29"/></clipPath><g clip-path="url(#roll0)" class="mono" fill="#a6d189" font-size="28" font-weight="500"><g style="transform:translateY(-204px);animation:roll0d0 900ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both"><text x="24.0" y="116">0</text><text x="24.0" y="150">1</text><text x="24.0" y="184">2</text><text x="24.0" y="218">3</text><text x="24.0" y="252">4</text><text x="24.0" y="286">5</text><text x="24.0" y="320">6</text><text x="24.0" y="354">7</text><text x="24.0" y="388">8</text><text x="24.0" y="422">9</text></g><style>@keyframes roll0d0 { from { transform: translateY(0); } to { transform: translateY(-204px); } }</style><text x="40.8" y="116">,</text><g style="transform:translateY(-102px);animation:roll0d2 900ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both"><text x="57.6" y="116">0</text><text x="57.6" y="150">1</text><text x="57.6" y="184">2</text><text x="57.6" y="218">3</text><text x="57.6" y="252">4</text><text x="57.6" y="286">5</text><text x="57.6" y="320">6</text><text x="57.6" y="354">7</text><text x="57.6" y="388">8</text><text x="57.6" y="422">9</text></g><style>@keyframes roll0d2 { from { transform: translateY(0); } to { transform: translateY(-102px); } }</style><g style="transform:translateY(-204px);animation:roll0d3 900ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both"><text x="74.4" y="116">0</text><text x="74.4" y="150">1</text><text x="74.4" y="184">2</text><text x="74.4" y="218">3</text><text x="74.4" y="252">4</text><text x="74.4" y="286">5</text><text x="74.4" y="320">6</text><text x="74.4" y="354">7</text><text x="74.4" y="388">8</text><text x="74.4" y="422">9</text></g><style>@keyframes roll0d3 { from { transform: translateY(0); } to { transform: translateY(-204px); } }</style><g style="transform:translateY(-272px);animation:roll0d4 900ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both"><text x="91.2" y="116">0</text><text x="91.2" y="150">1</text><text x="91.2" y="184">2</text><text x="91.2" y="218">3</text><text x="91.2" y="252">4</text><text x="91.2" y="286">5</text><text x="91.2" y="320">6</text><text x="91.2" y="354">7</text><text x="91.2" y="388">8</text><text x="91.2" y="422">9</text></g><style>@keyframes roll0d4 { from { transform: translateY(0); } to { transform: translateY(-272px); } }</style></g>
       <text class="meta" x="24" y="140">last 12 months</text>
-    </g><line x1="136" y1="72" x2="136" y2="144" stroke="rgba(198,208,245,0.08)"/><g class="rise" style="animation-delay:50ms">
-      <text class="label" x="152" y="84">Repositories</text>
-      <clipPath id="roll1"><rect x="150" y="94" width="21" height="29"/></clipPath><g clip-path="url(#roll1)" class="mono" fill="#c6d0f5" font-size="28" font-weight="500"><g style="transform:translateY(-68px);animation:roll1d0 900ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both"><text x="152.0" y="116">0</text><text x="152.0" y="150">1</text><text x="152.0" y="184">2</text><text x="152.0" y="218">3</text><text x="152.0" y="252">4</text><text x="152.0" y="286">5</text><text x="152.0" y="320">6</text><text x="152.0" y="354">7</text><text x="152.0" y="388">8</text><text x="152.0" y="422">9</text></g><style>@keyframes roll1d0 { from { transform: translateY(0); } to { transform: translateY(-68px); } }</style></g>
-      <text class="meta" x="152" y="140">public</text>
-    </g><line x1="248" y1="72" x2="248" y2="144" stroke="rgba(198,208,245,0.08)"/><g class="rise" style="animation-delay:100ms">
-      <text class="label" x="264" y="84">Stars</text>
-      <clipPath id="roll2"><rect x="262" y="94" width="21" height="29"/></clipPath><g clip-path="url(#roll2)" class="mono" fill="#c6d0f5" font-size="28" font-weight="500"><g style="transform:translateY(0px);animation:roll2d0 900ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both"><text x="264.0" y="116">0</text><text x="264.0" y="150">1</text><text x="264.0" y="184">2</text><text x="264.0" y="218">3</text><text x="264.0" y="252">4</text><text x="264.0" y="286">5</text><text x="264.0" y="320">6</text><text x="264.0" y="354">7</text><text x="264.0" y="388">8</text><text x="264.0" y="422">9</text></g><style>@keyframes roll2d0 { from { transform: translateY(0); } to { transform: translateY(0px); } }</style></g>
-      <text class="meta" x="264" y="140">on own repos</text>
-    </g><line x1="360" y1="72" x2="360" y2="144" stroke="rgba(198,208,245,0.08)"/><g class="rise" style="animation-delay:150ms">
-      <text class="label" x="376" y="84">Followers</text>
-      <clipPath id="roll3"><rect x="374" y="94" width="21" height="29"/></clipPath><g clip-path="url(#roll3)" class="mono" fill="#c6d0f5" font-size="28" font-weight="500"><g style="transform:translateY(0px);animation:roll3d0 900ms cubic-bezier(0.22, 1, 0.36, 1) 250ms both"><text x="376.0" y="116">0</text><text x="376.0" y="150">1</text><text x="376.0" y="184">2</text><text x="376.0" y="218">3</text><text x="376.0" y="252">4</text><text x="376.0" y="286">5</text><text x="376.0" y="320">6</text><text x="376.0" y="354">7</text><text x="376.0" y="388">8</text><text x="376.0" y="422">9</text></g><style>@keyframes roll3d0 { from { transform: translateY(0); } to { transform: translateY(0px); } }</style></g>
-      <text class="meta" x="376" y="140">on GitHub</text>
+    </g><line x1="208.5" y1="72" x2="208.5" y2="144" stroke="rgba(198,208,245,0.08)"/><g class="rise" style="animation-delay:50ms">
+      <text class="label" x="224.5" y="84">Repositories</text>
+      <clipPath id="roll1"><rect x="222.5" y="94" width="21" height="29"/></clipPath><g clip-path="url(#roll1)" class="mono" fill="#c6d0f5" font-size="28" font-weight="500"><g style="transform:translateY(-102px);animation:roll1d0 900ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both"><text x="224.5" y="116">0</text><text x="224.5" y="150">1</text><text x="224.5" y="184">2</text><text x="224.5" y="218">3</text><text x="224.5" y="252">4</text><text x="224.5" y="286">5</text><text x="224.5" y="320">6</text><text x="224.5" y="354">7</text><text x="224.5" y="388">8</text><text x="224.5" y="422">9</text></g><style>@keyframes roll1d0 { from { transform: translateY(0); } to { transform: translateY(-102px); } }</style></g>
+      <text class="meta" x="224.5" y="140">public</text>
+    </g><line x1="393" y1="72" x2="393" y2="144" stroke="rgba(198,208,245,0.08)"/><g class="rise" style="animation-delay:100ms">
+      <text class="label" x="409" y="84">Stars</text>
+      <clipPath id="roll2"><rect x="407" y="94" width="21" height="29"/></clipPath><g clip-path="url(#roll2)" class="mono" fill="#c6d0f5" font-size="28" font-weight="500"><g style="transform:translateY(0px);animation:roll2d0 900ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both"><text x="409.0" y="116">0</text><text x="409.0" y="150">1</text><text x="409.0" y="184">2</text><text x="409.0" y="218">3</text><text x="409.0" y="252">4</text><text x="409.0" y="286">5</text><text x="409.0" y="320">6</text><text x="409.0" y="354">7</text><text x="409.0" y="388">8</text><text x="409.0" y="422">9</text></g><style>@keyframes roll2d0 { from { transform: translateY(0); } to { transform: translateY(0px); } }</style></g>
+      <text class="meta" x="409" y="140">on own repos</text>
+    </g><line x1="577.5" y1="72" x2="577.5" y2="144" stroke="rgba(198,208,245,0.08)"/><g class="rise" style="animation-delay:150ms">
+      <text class="label" x="593.5" y="84">Followers</text>
+      <clipPath id="roll3"><rect x="591.5" y="94" width="21" height="29"/></clipPath><g clip-path="url(#roll3)" class="mono" fill="#c6d0f5" font-size="28" font-weight="500"><g style="transform:translateY(0px);animation:roll3d0 900ms cubic-bezier(0.22, 1, 0.36, 1) 250ms both"><text x="593.5" y="116">0</text><text x="593.5" y="150">1</text><text x="593.5" y="184">2</text><text x="593.5" y="218">3</text><text x="593.5" y="252">4</text><text x="593.5" y="286">5</text><text x="593.5" y="320">6</text><text x="593.5" y="354">7</text><text x="593.5" y="388">8</text><text x="593.5" y="422">9</text></g><style>@keyframes roll3d0 { from { transform: translateY(0); } to { transform: translateY(0px); } }</style></g>
+      <text class="meta" x="593.5" y="140">on GitHub</text>
     </g>
-<line x1="0" y1="160" x2="496" y2="160" stroke="rgba(198,208,245,0.08)"/>
+<line x1="0" y1="160" x2="786" y2="160" stroke="rgba(198,208,245,0.08)"/>
 <circle cx="27" cy="180" r="3" fill="#a6d189"/>
-<text class="mono meta" x="36" y="184">amornnan19 · updated 2026-11-26</text>
+<text class="mono meta" x="36" y="184">amornnan19 · updated daily</text>
 </svg>
