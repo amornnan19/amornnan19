@@ -18,19 +18,19 @@
 <text class="sub" x="24" y="60">Share of code across public repositories</text>
 <clipPath id="bar"><rect x="24" y="80" width="448" height="8" rx="4"/></clipPath>
        <rect x="24" y="80" width="448" height="8" rx="4" fill="#414559"/>
-       <g clip-path="url(#bar)"><g class="grow"><rect x="24.00" y="80" width="291.31" height="8" fill="#a6d189"/><rect x="315.31" y="80" width="122.06" height="8" fill="#949cbb"/><rect x="437.37" y="80" width="33.48" height="8" fill="#737994"/><rect x="470.85" y="80" width="1.15" height="8" fill="#626880"/></g></g>
+       <g clip-path="url(#bar)"><g class="grow"><rect x="24.00" y="80" width="317.14" height="8" fill="#a6d189"/><rect x="341.14" y="80" width="101.94" height="8" fill="#949cbb"/><rect x="443.08" y="80" width="27.96" height="8" fill="#737994"/><rect x="471.04" y="80" width="0.96" height="8" fill="#626880"/></g></g>
        <g class="rise" style="animation-delay:200ms">
       <rect x="24" y="103" width="8" height="8" rx="2" fill="#a6d189"/>
       <text x="40" y="112" fill="#c6d0f5" font-size="13">JavaScript</text>
-      <text class="mono label" x="472" y="112" text-anchor="end">65%</text>
+      <text class="mono label" x="472" y="112" text-anchor="end">71%</text>
     </g><g class="rise" style="animation-delay:250ms">
       <rect x="24" y="131" width="8" height="8" rx="2" fill="#949cbb"/>
       <text x="40" y="140" fill="#c6d0f5" font-size="13">HTML</text>
-      <text class="mono label" x="472" y="140" text-anchor="end">27%</text>
+      <text class="mono label" x="472" y="140" text-anchor="end">23%</text>
     </g><g class="rise" style="animation-delay:300ms">
       <rect x="24" y="159" width="8" height="8" rx="2" fill="#737994"/>
       <text x="40" y="168" fill="#c6d0f5" font-size="13">TypeScript</text>
-      <text class="mono label" x="472" y="168" text-anchor="end">7%</text>
+      <text class="mono label" x="472" y="168" text-anchor="end">6%</text>
     </g><g class="rise" style="animation-delay:350ms">
       <rect x="24" y="187" width="8" height="8" rx="2" fill="#626880"/>
       <text x="40" y="196" fill="#c6d0f5" font-size="13">Dockerfile</text>
