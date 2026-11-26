@@ -2,25 +2,7 @@
 
 <br/>
 
-<pre>
-╔══════════════════════════════════════════════════╗
-║  TRANSMISSION 001                                ║
-╠══════════════════════════════════════════════════╣
-║                                                  ║
-║    ▶ 常に次のレベルを目指して                        ║
-║    Always aiming for the next level              ║
-║                                                  ║
-║  ─────────────────────────────────────────────   ║
-║                                                  ║
-║  [■] STATUS ....... OPERATIONAL                  ║
-║  [◉] ROLE ......... SOFTWARE ENGINEER            ║
-║  [▲] LOC .......... NST · THAILAND               ║
-║  [◎] SIG .......... amornnan.xyz                 ║
-║                                                  ║
-╚══════════════════════════════════════════════════╝
-</pre>
-
-<br/>
+<a href="https://amornnan.xyz"><img src="dist/header.svg" alt="アモンナン — Always aiming for the next level. Software engineer, based in NST, Thailand"></a>
 
 <img src="dist/stats.svg" alt="At a glance: contributions, repositories, stars and followers" width="495">
 

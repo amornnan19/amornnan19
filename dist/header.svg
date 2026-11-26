@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="786" height="172" viewBox="0 0 786 172" role="img" aria-label="アモンナン · Always aiming for the next level">
+<title>アモンナン · Always aiming for the next level</title>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', Helvetica, Arial, sans-serif; }
+  .mono, .mono text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .title { fill: #c6d0f5; font-size: 15px; font-weight: 500; }
+  .sub { fill: #a5adce; font-size: 12px; }
+  .label { fill: #a5adce; font-size: 12px; }
+  .meta { fill: #949cbb; font-size: 12px; }
+  .rise { animation: rise 400ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect x="0.5" y="0.5" width="785" height="171" rx="12" fill="#292c3c" stroke="rgba(198,208,245,0.08)"/>
+
+
+<g class="rise">
+      <text x="24" y="52" fill="#c6d0f5" font-size="24" font-weight="500">アモンナン</text>
+      <text x="24" y="84" fill="#c6d0f5" font-size="15">常に次のレベルを目指して</text>
+      <text class="sub" x="24" y="108" style="font-size:13px">Always aiming for the next level</text>
+    </g><line x1="432" y1="32" x2="432" y2="116" stroke="rgba(198,208,245,0.08)"/>
+    <g class="rise" style="animation-delay:100ms">
+      <text class="mono meta" x="456" y="52">role</text>
+      <text x="544" y="52" fill="#c6d0f5" font-size="13">Software engineer</text>
+    </g><g class="rise" style="animation-delay:150ms">
+      <text class="mono meta" x="456" y="80">based in</text>
+      <text x="544" y="80" fill="#c6d0f5" font-size="13">NST, Thailand</text>
+    </g><g class="rise" style="animation-delay:200ms">
+      <text class="mono meta" x="456" y="108">site</text>
+      <text x="544" y="108" fill="#c6d0f5" font-size="13">amornnan.xyz</text>
+    </g>
+<line x1="0" y1="132" x2="786" y2="132" stroke="rgba(198,208,245,0.08)"/>
+<circle cx="27" cy="152" r="3" fill="#a6d189"/>
+<text class="mono meta" x="36" y="156">operational · amornnan19 · updated 2026-11-26</text>
+</svg>

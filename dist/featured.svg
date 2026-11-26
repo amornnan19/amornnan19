@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="496" height="128" viewBox="0 0 496 128" role="img" aria-label="claude-catppuccin-frappe-theme">
 <title>claude-catppuccin-frappe-theme</title>
 <style>
-  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', Helvetica, Arial, sans-serif; }
   .mono, .mono text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
   .title { fill: #c6d0f5; font-size: 15px; font-weight: 500; }
   .sub { fill: #a5adce; font-size: 12px; }

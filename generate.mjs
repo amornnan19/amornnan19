@@ -41,9 +41,18 @@ const C = {
 // Languages after the leading one: neutral steps of the ramp, lightest first.
 const NEUTRAL_STEPS = ["#949cbb", "#737994", "#626880", "#51576d"];
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
-const FONT = `-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif`;
+const FONT = `-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', Helvetica, Arial, sans-serif`;
 const MONO = `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
 const PAD = 24;
+
+// Header card copy. Name, location and website come from the GitHub profile.
+const PROFILE = {
+  tagline: "常に次のレベルを目指して",
+  taglineEn: "Always aiming for the next level",
+  role: "Software engineer",
+  location: "NST, Thailand", // overrides the profile's "NST,TH"; empty string falls back to it
+  status: "operational",
+};
 
 // ---------- data ----------
 
@@ -61,7 +70,7 @@ async function gql(query, variables) {
 const QUERY = `
 query($login: String!) {
   user(login: $login) {
-    login name
+    login name location websiteUrl
     followers { totalCount }
     repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false, orderBy: {field: STARGAZERS, direction: DESC}) {
       totalCount
@@ -88,9 +97,10 @@ const truncate = (s, n) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 // Card shell: solid surface, hairline border, title, optional subtitle, status line at the bottom.
-function card({ w, h, title, subtitle, body, status, style = "" }) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}">
-<title>${esc(title)}</title>
+function card({ w, h, title, label, subtitle, body, status, style = "" }) {
+  const name = label || title;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(name)}">
+<title>${esc(name)}</title>
 <style>
   text { font-family: ${FONT}; }
   .mono, .mono text { font-family: ${MONO}; font-variant-numeric: tabular-nums; }
@@ -104,7 +114,7 @@ function card({ w, h, title, subtitle, body, status, style = "" }) {
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
 <rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="12" fill="${C.card}" stroke="${C.hairline}"/>
-<text class="title" x="${PAD}" y="40">${esc(title)}</text>
+${title ? `<text class="title" x="${PAD}" y="40">${esc(title)}</text>` : ""}
 ${subtitle ? `<text class="sub" x="${PAD}" y="60">${subtitle}</text>` : ""}
 ${body}
 <line x1="0" y1="${h - 40}" x2="${w}" y2="${h - 40}" stroke="${C.hairline}"/>
@@ -252,6 +262,32 @@ function wrap(text, n) {
   return lines;
 }
 
+// Profile header: name and tagline on the left, facts on the right, the same status line.
+// Width matches the contributions card so the README's top and bottom edges line up.
+function headerCard(d) {
+  const w = d.wideWidth, h = 172, split = Math.round(w * 0.58);
+  const site = (d.website || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const facts = [
+    ["role", PROFILE.role],
+    ["based in", PROFILE.location || (d.location || "").replace(/\s*,\s*/g, ", ")],
+    ["site", site],
+  ].filter(([, v]) => v);
+  const left = `<g class="rise">
+      <text x="${PAD}" y="52" fill="${C.text}" font-size="24" font-weight="500">${esc(d.name || d.login)}</text>
+      <text x="${PAD}" y="84" fill="${C.text}" font-size="15">${esc(PROFILE.tagline)}</text>
+      <text class="sub" x="${PAD}" y="108" style="font-size:13px">${esc(PROFILE.taglineEn)}</text>
+    </g>`;
+  const right = `<line x1="${split - PAD}" y1="32" x2="${split - PAD}" y2="116" stroke="${C.hairline}"/>
+    ${facts.map(([k, v], i) => `<g class="rise" style="animation-delay:${100 + i * 50}ms">
+      <text class="mono meta" x="${split}" y="${52 + i * 28}">${esc(k)}</text>
+      <text x="${split + 88}" y="${52 + i * 28}" fill="${C.text}" font-size="13">${esc(v)}</text>
+    </g>`).join("")}`;
+  return card({
+    w, h, label: `${d.name || d.login} · ${PROFILE.taglineEn}`, body: left + right,
+    status: `${esc(PROFILE.status)} · ${esc(d.login)} · updated ${d.updated}`,
+  });
+}
+
 function featuredCard(repo, d) {
   const w = 496;
   if (!repo) return card({ w, h: 104, title: "No public repository yet", body: "", status: statusFor(d) });
@@ -291,12 +327,16 @@ const cal = user.contributionsCollection.contributionCalendar;
 const days = cal.weeks.flatMap((w) => w.contributionDays);
 const data = {
   login: user.login,
+  name: user.name,
+  location: user.location,
+  website: user.websiteUrl,
   stars: repos.reduce((a, r) => a + r.stargazerCount, 0),
   repos: user.repositories.totalCount,
   followers: user.followers.totalCount,
   contributions: cal.totalContributions,
   activeDays: days.filter((d) => d.contributionCount > 0).length,
   weeks: cal.weeks,
+  wideWidth: PAD * 2 + cal.weeks.length * 14 - 4, // same as the contributions card
   languages,
   updated: new Date().toISOString().slice(0, 10),
 };
@@ -306,6 +346,7 @@ const featured = repos.find((r) => r.name === FEATURED)
 
 await mkdir(OUT, { recursive: true });
 const files = {
+  "header.svg": headerCard(data),
   "stats.svg": statsCard(data),
   "languages.svg": languagesCard(data),
   "contributions.svg": contributionsCard(data),
