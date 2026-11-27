@@ -292,30 +292,6 @@ function headerCard(d) {
   });
 }
 
-function featuredCard(repo, d) {
-  const w = d.wideWidth;
-  if (!repo) return card({ w, h: 104, title: "No public repository yet", body: "", status: statusFor(d) });
-  const lines = repo.description ? wrap(repo.description, Math.floor((w - PAD * 2) / 7)).slice(0, 2) : [];
-  const metaY = 64 + lines.length * 20;
-  const h = metaY + 24 + 40;
-  const lang = repo.primaryLanguage;
-  let mx = PAD;
-  let meta = "";
-  if (lang) {
-    meta += `<circle cx="${mx + 4}" cy="${metaY - 4}" r="4" fill="${C.muted}"/><text class="label" x="${mx + 16}" y="${metaY}">${esc(lang.name)}</text>`;
-    mx += 16 + lang.name.length * 7 + 20;
-  }
-  meta += `${icon("star", mx, metaY - 12)}<text class="mono label" x="${mx + 24}" y="${metaY}">${fmt(repo.stargazerCount)}</text>`;
-  mx += 24 + String(repo.stargazerCount).length * 7.2 + 20;
-  meta += `${icon("fork", mx, metaY - 12)}<text class="mono label" x="${mx + 24}" y="${metaY}">${fmt(repo.forkCount)}</text>`;
-  const body = `${lines.map((l, i) => `<text class="sub" x="${PAD}" y="${64 + i * 20}">${esc(l)}</text>`).join("")}
-    <g class="rise">${meta}</g>`;
-  return card({
-    w, h, title: truncate(repo.name, 48), body,
-    status: `${esc(d.login)}/${esc(truncate(repo.name, 60))}`,
-  });
-}
-
 // ---------- main ----------
 
 const { user } = await gql(QUERY, { login: USER });
@@ -357,7 +333,6 @@ const files = {
   "stats.svg": statsCard(data),
   "languages.svg": languagesCard(data),
   "contributions.svg": contributionsCard(data),
-  "featured.svg": featuredCard(featured, data),
 };
 for (const [name, svg] of Object.entries(files)) await writeFile(`${OUT}/${name}`, svg);
 
