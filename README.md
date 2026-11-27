@@ -6,8 +6,6 @@
 
 <img src="dist/stats.svg" alt="At a glance: contributions, repositories, stars and followers">
 
-<a href="https://github.com/amornnan19/claudefetch"><img src="dist/featured.svg" alt="Featured repository: claudefetch"></a>
-
 <img src="dist/languages.svg" alt="Languages across public repositories">
 
 <img src="dist/contributions.svg" alt="Contributions in the last year">
