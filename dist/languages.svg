@@ -18,7 +18,7 @@
 <text class="sub" x="24" y="60">Share of code across public repositories</text>
 <clipPath id="bar"><rect x="24" y="80" width="738" height="8" rx="4"/></clipPath>
        <rect x="24" y="80" width="738" height="8" rx="4" fill="#414559"/>
-       <g clip-path="url(#bar)"><g class="grow"><rect x="24.00" y="80" width="651.70" height="8" fill="#a6d189"/><rect x="675.70" y="80" width="31.71" height="8" fill="#949cbb"/><rect x="707.41" y="80" width="25.45" height="8" fill="#737994"/><rect x="732.86" y="80" width="11.21" height="8" fill="#626880"/><rect x="744.07" y="80" width="6.69" height="8" fill="#51576d"/></g></g>
+       <g clip-path="url(#bar)"><g class="grow"><rect x="24.00" y="80" width="647.28" height="8" fill="#a6d189"/><rect x="671.28" y="80" width="31.49" height="8" fill="#949cbb"/><rect x="702.77" y="80" width="25.28" height="8" fill="#737994"/><rect x="728.05" y="80" width="12.71" height="8" fill="#626880"/><rect x="740.76" y="80" width="6.64" height="8" fill="#51576d"/></g></g>
        <g class="rise" style="animation-delay:200ms">
       <rect x="24" y="103" width="8" height="8" rx="2" fill="#a6d189"/>
       <text x="40" y="112" fill="#c6d0f5" font-size="13">Rust</text>
